@@ -1,0 +1,19 @@
+# Node modules
+node_modules/
+
+# Data files (user saves)
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Fishing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="sky-layer">
+        <div id="sun-moon"></div>
+    </div>
+
+    <canvas id="waterCanvas"></canvas>
+
+    <div id="game-container">
+        <div id="stats-panel">
+            <div id="time-display">Day 1 - 08:00 AM</div>
+            <div id="coin-display">💰 <span id="coin-count">0</span></div>
+            <div style="display: flex; gap: 10px;">
+                <button id="shop-btn">🏪 Shop</button>
+                <button id="mute-btn">🔊</button>
+            </div>
+        </div>
+
+        <div id="cast-bar-container" class="hidden">
+            <div id="cast-bar-fill"></div>
+        </div>
+
+        <button id="action-btn">CAST</button>
+        <div id="status-text">Ready to fish...</div>
+    </div>
+
+    <div id="catch-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="catch-title">You caught a Fish!</h2>
+            <div id="catch-info">
+                <p>Species: <span id="catch-species">Carp</span></p>
+                <p>Size: <span id="catch-size">45.2</span> cm <span id="size-rating"></span></p>
+                <p>Rarity: <span id="catch-rarity">Common</span></p>
+                <p>Value: <span id="catch-value">10</span> Zen Coins</p>
+            </div>
+            <div class="modal-buttons">
+                <button id="keep-btn">Sell</button>
+                <button id="release-btn">Release</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shop-modal" class="modal hidden">
+        <div class="modal-content shop-content">
+            <h2>Fishing Shop</h2>
+            <div id="shop-items">
+                <!-- Items injected by JS -->
+            </div>
+            <button id="close-shop-btn" style="margin-top: 20px;">Close</button>
+        </div>
+    </div>
+
+    <div id="achievement-popup" class="hidden">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-text">
+            <div class="ach-title">Achievement Unlocked!</div>
+            <div id="ach-name">First Catch</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

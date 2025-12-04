@@ -1,0 +1,357 @@
+:root {
+    --sky-day-top: #4facfe;
+    --sky-day-bottom: #00f2fe;
+    --sky-dusk-top: #fd746c;
+    --sky-dusk-bottom: #ff9068;
+    --sky-night-top: #0f2027;
+    --sky-night-bottom: #203a43;
+
+    --water-color: #0083b0;
+    --ui-text: #fff;
+    --font-main: 'Noto Serif KR', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    overflow: hidden;
+    background: #000;
+    color: var(--ui-text);
+}
+
+#sky-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to bottom, var(--sky-day-top), var(--sky-day-bottom));
+    transition: background 5s ease;
+    z-index: 0;
+}
+
+#sun-moon {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ffd700;
+    box-shadow: 0 0 40px #ffd700;
+    top: 10%;
+    right: 10%;
+    transition: all 5s ease;
+    z-index: 1;
+}
+
+#waterCanvas {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    z-index: 2;
+}
+
+#game-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#stats-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    pointer-events: auto;
+}
+
+#time-display {
+    font-size: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#coin-display {
+    font-size: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#shop-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    border-radius: 30px;
+}
+
+#shop-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+#action-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: var(--font-main);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    border-radius: 30px;
+    margin-bottom: 10px;
+    pointer-events: auto;
+}
+
+#action-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+#action-btn:active {
+    transform: translateY(0);
+}
+
+#status-text {
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    min-height: 1.5em;
+    pointer-events: none;
+}
+
+/* Cast Bar */
+#cast-bar-container {
+    width: 300px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid white;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+#cast-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    transition: width 0.1s linear;
+}
+
+.zone-label {
+    position: absolute;
+    top: 2px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    transform: translateX(-50%);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    backdrop-filter: blur(5px);
+    z-index: 100;
+}
+
+.modal-content {
+    background: rgba(20, 30, 40, 0.95);
+    padding: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    color: #4facfe;
+    font-size: 1.8rem;
+}
+
+#catch-info p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+#catch-info span {
+    color: #4facfe;
+    font-weight: bold;
+}
+
+.modal-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.modal-buttons button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    border-radius: 30px;
+}
+
+.modal-buttons button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Shop Modal */
+.shop-content {
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+#shop-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.shop-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.shop-item.owned {
+    border-color: rgba(100, 200, 100, 0.5);
+}
+
+.shop-item.equipped {
+    border-color: rgba(100, 200, 255, 0.8);
+    background: rgba(100, 200, 255, 0.1);
+}
+
+.item-name {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #4facfe;
+    margin-bottom: 10px;
+}
+
+.item-price {
+    font-size: 1.1rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.item-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+
+.item-stats {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 10px;
+}
+
+/* Achievement Popup */
+#achievement-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(20, 30, 40, 0.95);
+    padding: 20px 30px;
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 200;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.5s ease-out;
+}
+
+.ach-icon {
+    font-size: 2.5rem;
+}
+
+.ach-text {
+    text-align: left;
+}
+
+.ach-title {
+    font-size: 0.9rem;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+#ach-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
